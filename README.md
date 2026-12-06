@@ -23,7 +23,7 @@ This interaction has only been used as conceptual inspiration for this quiz.
 
 ## Planned Website Structure
 
-The website consists of six scenes:
+The website consists of 5 scenes:
 
 1. Start Screen
 2. Question 1 – Shuffling answers

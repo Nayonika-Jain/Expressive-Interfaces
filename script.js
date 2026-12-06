@@ -19,7 +19,7 @@ let answerd = false;
         let scenes = document.getElementsByClassName("scene");
 
         for (let i = 0; i < scenes.length; i++) {
-            scenes[i].computedStyleMap.display = "none";
+            scenes[i].style.display = "none";
 
         }
 
@@ -28,8 +28,6 @@ let answerd = false;
         currentScene = number;
         firstTry = true;
         answerd = false;
-
-        window.scrollTo(0,0);
     }
 
     // Change the character's expression
@@ -37,7 +35,7 @@ let answerd = false;
 
         let img = document.getElementById("img-" + currentScene);
 
-        img.src = "images/" + expression + ".png";
+        img.src = "images/img-" + expression + ".png";
     }
 // Start Screen 
     let startButton = document.getElementById("start-button");
@@ -55,13 +53,13 @@ let answerd = false;
     // Move a button to a random position
         function moveButton(button) {
 
-            let x = Math.random() * (window.innerWidth - button.offsetWidth);
-            let y = Math.random() * (window.innerHeight - button.offsetHeight);
+            let x = Math.random() * 60;
+            let y = Math.random() * 70;
 
             button.style.position = "fixed";
-            button.style.left = x + "px";
-            button.style.top = y + "px";
-        }
+            button.style.left = x + "%";
+            button.style.top = y + "%";
+                }
 
     // Make the start button bigger
     notReadyButton.addEventListener("click", function () {
@@ -74,7 +72,7 @@ let answerd = false;
             startButton.style.fontSize = (18 + notReadyClicks * 4) + "px";
         }
 
-        changeFace("pleading");
+        changeImg("please");
 
         if (notReadyClicks >= 3) {
             moveButton(notReadyButton);
@@ -97,15 +95,89 @@ let answerd = false;
 
 
 // Question 1 - Shuffling Answers
+    let q1Buttons = document.getElementsByClassName("q1-answer");
+
+    // Shuffle the answer options
+    function shuffleAnswers() {
+
+        for (let i = 0; i < q1Buttons.length; i++) {
+
+            let random = parseInt(Math.random() * q1Buttons.length);
+            
+            let ans = q1Buttons[i].innerHTML;
+
+            q1Buttons[i].innerHTML = q1Buttons[random].innerHTML;
+
+            q1Buttons[random].innerHTML = ans;
+        }}
+
+    // Check the selected answer
+        function checkQ1(e) {
+
+            if (answerd === false) {
+
+                if (e.target.innerHTML === "JavaScript, CSS, HTML") {
+
+                    correctAnswer(1, e.target);
+
+                } else {
+
+                    wrongAnswer(1, "Nope! Now, let's mix things up.");
+
+                    shuffleAnswers();
+                }
+            }
+        }
+
+        // Add click events to the answers
+        for (let i = 0; i < q1Buttons.length; i++) {
+
+            q1Buttons[i].addEventListener("click", checkQ1);
+        }
+
+        document.getElementById("q1-next").addEventListener("click", function () {
+
+            showScene(3);
+        });
 
 
 // Question 2 - Runaway Answers
+    let q2Buttons = document.getElementsByClassName("q2-answer");
 
-
+    
 // Question 3 - Disappearing Answers
 
 
 // Answer Checking and Score Tracking
+    // When the user selects a correct answer
+        function correctAnswer(number, button) {
+
+            answerd = true;
+
+            if (firstTry === true) {
+                score += 1;
+            }
+
+            button.className += " correct";
+
+            document.getElementById("q" + number + "-message").innerHTML =
+                "Okay, fine. You got it right 😒!";
+
+            document.getElementById("q" + number + "-explain").style.display = "block";
+
+            changeImg("shock");
+        }
+
+    // When the user selects a wrong answer
+        function wrongAnswer(number, message) {
+
+            wrongGuesses += 1;
+            firstTry = false;
+
+            document.getElementById("q" + number + "-message").innerHTML = message;
+
+            changeImg("smirk");
+        }
 
 
 
