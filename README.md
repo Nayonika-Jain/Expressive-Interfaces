@@ -31,3 +31,7 @@ The website consists of six scenes:
 4. Question 3 – Disappearing answers
 5. Question 4 – Animated answers
 6. End Screen with Result
+
+## Artwork
+
+Images were generated using generative AI.
