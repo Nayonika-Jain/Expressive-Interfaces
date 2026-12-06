@@ -79,39 +79,46 @@ This file contains the main HTML structure of the interactive quiz, including th
 <div id="scene-3" class="scene">
     <div class="question-header">
 
-        <img id="img-2" class="question-character"
+        <img id="img-3" class="question-character"
         src="images/img-thought.png" alt="Thinking character">
 
         <div>
             <p class="question-number">Question 2 of 3</p>
-            <h2>-------</h2>
+            <h2>On which click will the button stop moving?</h2>
         </div>
 
     </div>
-<pre class="question">-------;
 
-    let ans = answers[0];
-    answers[0] = answers[2];
-    answers[2] = ans;
+    <pre class="question">let clicks = 0;
 
-    console.log(answers);</pre>
+    function escapeButton() {
+
+        clicks += 1;
+
+        if (clicks &lt;= 3) {
+            moveButton();
+        }
+    }
+    </pre>
+
+    <p id="q2-counter">Number of escapes: 0</p>
 
     <div class="answers">
 
-        <button class="answer q2-answer">----</button>
-        <button class="answer q2-answer">----</button>
-        <button class="answer q2-answer">----</button>
-        <button class="answer q2-answer">----</button>
+        <button class="answer q2-answer">Second click</button>
+        <button class="answer q2-answer">Third click</button>
+        <button class="answer q2-answer">Fourth click</button>
+        <button class="answer q2-answer">It never stops moving</button>
 
     </div>
 
-    <p id="q1-message" class="message"></p>
+    <p id="q2-message" class="message"></p>
 
     <!-- Explanation appears after the correct answer is clicked -->
-    <div id="q1-explain" class="explanation">
-        <p>The variable ans stores the first value of the array. The first and the last values are then swapped, while "CSS" remains in the same position.</p>
+    <div id="q2-explain" class="explanation">
+        <p>The condition is true for the first three clicks. On the fourth click, clicks becomes 4 and the condition becomes false, so the button stops moving.</p>
 
-        <button id="q1-next" class="button primary">Next question</button>
+        <button id="q2-next" class="button primary">Next question</button>
     </div>
  </div>
 

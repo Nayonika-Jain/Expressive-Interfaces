@@ -189,6 +189,18 @@ h2 {
 
 
 /* Question 2 - Runaway Answers */
+#q2-counter {
+    color: #247F91;
+    font-weight: bold;
+}
+
+/* Limits the size of the moving buttons */
+.q2-answer {
+    width: 100%;
+    max-width: 300px;
+    z-index: 2;
+}
+
 
 /* Question 3 - Disappearing Answers */
 

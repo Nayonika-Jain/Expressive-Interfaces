@@ -142,11 +142,105 @@ let answerd = false;
 
 
 // Question 2 - Runaway Answers
-    let q2Buttons = document.getElementsByClassName("q2-answer");
+    let q3Buttons = document.getElementsByClassName("q2-answer");
+    
+    // Keeps track of how many times the user clicks
+    let clicks = 0;
 
+    // Check the condition before letting users answer
+    function checkQ2(e) {
+
+        if (answerd === false) { 
+            clicks += 1;
+
+            // Make the selected button move for the first three clicks
+            if (clicks <= 3) {
+
+                moveButton(e.target);
+
+                // Update the total number of times the buttons have escaped
+                document.getElementById("q2-counter").innerHTML =
+                    "Number of escapes: " + clicks;
+
+                document.getElementById("q2-message").innerHTML =
+                    "Not yet! The condition is still true.";}
+
+            else {
+                // bring all the buttons back
+                for (let i = 0; i < q2Buttons.length; i++) {
+
+                q2Buttons[i].style.position = "static";}
+
+            document.getElementById("q2-message").innerHTML =
+                "Fine 😒! The condition is false now.";
+
+            // user can now select an answer
+            if (e.target.innerHTML === "Fourth click") {
+                correctAnswer(2, e.target);
+
+            } else {
+                wrongAnswer(2, "Nope 🙂‍↔️! Check the condition again.");
+            }
+            }
+        }}
+
+    // Click events for all the answer buttons
+        for (let i = 0; i < q2Buttons.length; i++) {
+            q2Buttons[i].addEventListener("click", checkQ2);
+        }
+
+    // Open the next question
+        document.getElementById("q2-next").addEventListener("click", function () {showScene(4);
+        });
     
 // Question 3 - Disappearing Answers
+    let q2Buttons = document.getElementsByClassName("q2-answer");
 
+
+    // Check the condition before allowing an answer
+    function checkQ2(e) {
+
+        if (answerd === false) { 
+            clicks += 1;
+
+            if (clicks <= 3) {
+
+                moveButton(e.target);
+
+                document.getElementById("q2-counter").innerHTML =
+                    "Number of escapes: " + clicks;
+
+                document.getElementById("q2-message").innerHTML =
+                    "Not yet! The condition is still true.";}
+
+            else {
+                // Return the buttons to their original positions
+                for (let i = 0; i < q2Buttons.length; i++) {
+
+                q2Buttons[i].style.position = "static";}
+
+            document.getElementById("q2-message").innerHTML =
+                "Fine 😒! The condition is false now.";
+
+            if (e.target.innerHTML === "Fourth click") {
+                correctAnswer(2, e.target);
+
+            } else {
+                wrongAnswer(2, "Nope 🙂‍↔️! Check the condition again.");
+            }
+            }
+        }}
+
+    // Add click events to all the answer buttons
+        for (let i = 0; i < q2Buttons.length; i++) {
+            q2Buttons[i].addEventListener("click", checkQ2);
+        }
+
+    // Open the next question
+        document.getElementById("q2-next").addEventListener("click", function () {showScene(4);
+        });
+    
+        
 
 // Answer Checking and Score Tracking
     // When the user selects a correct answer
