@@ -29,8 +29,7 @@ The website consists of six scenes:
 2. Question 1 – Shuffling answers
 3. Question 2 – Runaway answers
 4. Question 3 – Disappearing answers
-5. Question 4 – Animated answers
-6. End Screen with Result
+5. End Screen with Result
 
 ## Artwork
 
