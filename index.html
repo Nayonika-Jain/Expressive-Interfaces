@@ -83,40 +83,65 @@ This file contains the main HTML structure of the interactive quiz, including th
         src="images/img-thought.png" alt="Thinking character">
 
         <div>
-            <p class="question-number">Question 2 of 3</p>
-            <h2>On which click will the button stop moving?</h2>
+            <p class="question-number">Question 2 of 3 | Conditionals</p>
+            <h2>How many times will the button escape?</h2>
         </div>
 
     </div>
 
-    <pre class="question">let clicks = 0;
+    <p class="question-description">
+        The function below checks a condition before allowing a button to move. Every time the button escapes, the value of escapes increases by one. 
+        Assume the function is called repeatedly.
+    </p>
 
-    function escapeButton() {
+    <pre class="question">let escapes = 0;
 
-        clicks += 1;
+    function escapeButton(button) {
 
-        if (clicks &lt;= 3) {
-            moveButton();
+        if (escapes &lt; 3) {
+            moveButton(button);
+            escapes += 1;
         }
-    }
-    </pre>
+    }</pre>
+
+    <!-- Instructions for the user -->
+    <div class="instruction">
+        <strong>Your challenge:</strong>
+
+        <p>Selecting an answer. The buttons might not cooperate 😁! Observe their behaviour, connect it the code and use the code to figure out why 🧐.</p>
+
+    </div>
+
+    <!-- Hint appears when the user asks for help -->
+    <button id="q2-hint-button" class="hint-button">
+        💡 Need some hint?
+    </button>
+
+    <p id="q2-hint" class="hint">
+        Look at the starting value of escapes. Think about how its value would changes each time the function runs and what happens when the condition becomes false.
+    </p>
+
 
     <p id="q2-counter">Number of escapes: 0</p>
 
+    <div class="escape-track">
+        <div id="escape-progress"></div>
+    </div>
+
     <div class="answers">
-
-        <button class="answer q2-answer">Second click</button>
-        <button class="answer q2-answer">Third click</button>
-        <button class="answer q2-answer">Fourth click</button>
-        <button class="answer q2-answer">It never stops moving</button>
-
+        <button class="answer q2-answer">Once</button>
+        <button class="answer q2-answer">Twice</button>
+        <button class="answer q2-answer">Three times</button>
+        <button class="answer q2-answer">Forever</button>
     </div>
 
     <p id="q2-message" class="message"></p>
 
     <!-- Explanation appears after the correct answer is clicked -->
     <div id="q2-explain" class="explanation">
-        <p>The condition is true for the first three clicks. On the fourth click, clicks becomes 4 and the condition becomes false, so the button stops moving.</p>
+        <p>The condition is true when escapes = 0, 1 or 2. Each time the button moves, the value increases by one.
+        Once escapes reaches 3, the condition becomes false and the buttons stop moving.
+        </p>
 
         <button id="q2-next" class="button primary">Next question</button>
     </div>
@@ -196,12 +221,13 @@ This file contains the main HTML structure of the interactive quiz, including th
     <h2 id="enjoy-question">Did you enjoy the quiz 🧐?</h2>
 
     <div id="enjoy-buttons" class="button-row">
+
         <button id="no-button" class="button secondary">No</button>
+
         <button id="yes-button" class="button primary">Yes!</button>
 
     </div>
 
-    
     <button id="restart-button">Play again</button>
 
  </div>
