@@ -34,3 +34,16 @@ The website consists of 5 scenes:
 ## Artwork
 
 Images were generated using generative AI.
+
+## Colour Palette
+
+1. Light Blue - #E6F4FB
+2. Dark Navy- #1D3557
+3. Medium Blue - #3B82C4
+4. Teal - #247F91
+5. Turquoise - #2EC4B6
+6. Soft Teal - #8FDCD5
+7. Pale Blue - #BFE3F2
+8. White - #FFFFFF
+9. Pale Yellow - #FFF7DC
+
