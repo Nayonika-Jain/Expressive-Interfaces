@@ -142,7 +142,7 @@ let answerd = false;
 
 
 // Question 2 - Runaway Answers
-    let q2Buttons = document.getElementsByClassName("q3-answer");
+    let q2Buttons = document.getElementsByClassName("q2-answer");
     
     // Keeps track of how many times the user clicks
     let clicks = 0;
@@ -194,7 +194,7 @@ let answerd = false;
         });
     
 // Question 3 - Disappearing Answers
-    let q3Buttons = document.getElementsByClassName("q2-answer");
+    let q3Buttons = document.getElementsByClassName("q3-answer");
 
 
     // Check the selected answer
