@@ -189,14 +189,78 @@ h2 {
 
 
 /* Question 2 - Runaway Answers */
-#q2-counter {
-    color: #247F91;
-    font-weight: bold;
+
+/* Description of the function in the question */
+.question-description {
+    font-size: 16px;
+    margin-bottom: 15px;
 }
 
-/* Allow the answers to slide away */
+/* Instructions for the question */
+.instruction {
+    background-color: #D5EBF5;
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin: 15px 0;
+}
+
+.instruction p {
+    margin: 5px 0;
+    font-size: 15px;
+}
+
+/* Hint button */
+.hint-button {
+    background-color: transparent;
+    border: none;
+    color: #247F91;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 8px 0;
+}
+
+.hint-button:hover {
+    text-decoration: underline;
+}
+
+/* Keep the hint hidden at the start  */
+.hint {
+    display: none;
+    background-color: #FFF7DC;
+
+    color: #70551D;
+    border-left: 4px solid #E5BC52;
+    border-radius: 8px;
+
+    padding: 12px 15px;
+    font-size: 15px;
+}
+
+/* Escape counter */
+#q2-counter {
+    color: #247F91;
+    font-weight: bold;}
+
+/* https://www.w3schools.com/howto/howto_js_progressbar.asp*/ 
+/* Progress bar bakcgournd */
+.escape-track {
+    background-color: #BFE3F2;
+    height: 10px;
+    border-radius: 10px;
+}
+
+/* Progress should increase with every escape so that user can see a change in colour */
+#escape-progress {
+    background-color: #247F91;
+    height: 10px;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+/* Answers move smoothly */
 .q2-answer {
-    width: 55%;
+    width: 65%;
     transition: margin-left 0.4s, background-color 0.3s;
 }
 

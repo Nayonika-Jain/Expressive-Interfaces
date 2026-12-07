@@ -170,6 +170,7 @@ let answerd = false;
             document.getElementById("q2-counter").innerHTML = "Number of escapes: " + escapes;
 
             // THe progress bar fills as the buttons escape
+            // https://www.w3schools.com/howto/howto_js_progressbar.asp
             document.getElementById("escape-progress").style.width = (escapes / 3 * 100) + "%";
             changeImg("smirk");
         }
@@ -182,7 +183,67 @@ let answerd = false;
         }
     }
 
-    
+    // Check the selected answer
+    function checkQ2(e) {
+
+        if (answerd === false) {
+
+            // Allow mobile users to trigger the escape by clicking
+            if (escapes < 3) {
+                escapeButton(e.target);
+            } 
+            
+            else {
+                returnButtons();
+
+                if (e.target.innerHTML === "Three times") {
+                    correctAnswer(2, e.target);
+                } 
+
+                else {
+                    wrongAnswer(2,"Nope! Look at the condition again. 🙃");
+                }
+            }
+        }
+    }
+
+    // Add mouseover and click events to each answer
+    for (let i = 0; i < q2Buttons.length; i++) {
+
+        q2Buttons[i].addEventListener("mouseover", function (e) {
+
+            if (answerd === false) {
+                escapeButton(e.target);
+            }
+
+        });
+
+
+        q2Buttons[i].addEventListener("click", checkQ2);
+    }
+
+    // Hide the hint button at start and show the hint when the user needs help
+    let q2HintButton = document.getElementById("q2-hint-button");
+    let q2Hint = document.getElementById("q2-hint");
+
+    let hintVisible = false;
+
+    q2HintButton.addEventListener("click", function () {
+
+        if (hintVisible === false) {
+
+            q2Hint.style.display = "block";
+            q2HintButton.innerHTML = "💡 Hide hint";
+            hintVisible = true;
+
+        } else {
+
+            q2Hint.style.display = "none";
+            q2HintButton.innerHTML = "💡 Need some hint?";
+            hintVisible = false;
+        }
+    });
+
     // Open the next question
     document.getElementById("q2-next").addEventListener("click", function () {
 
