@@ -128,46 +128,81 @@ This file contains the main HTML structure of the interactive quiz, including th
  <div id="scene-4" class="scene">
     <div class="question-header">
 
-        <img id="img-2" class="question-character"
+        <img id="img-4" class="question-character"
         src="images/img-thought.png" alt="Thinking character">
 
         <div>
             <p class="question-number">Question 3 of 3</p>
-            <h2>----</h2>
+            <h2>If there are four buttons, what happens when
+            the third button is clicked?</h2>
         </div>
 
     </div>
 
-<pre class="question">let answers = ["HTML", "CSS", "JavaScript"];
+    <pre class="question">let buttons = document.getElementsByClassName("answer");
 
-    let ans = answers[0];
-    answers[0] = answers[2];
-    answers[2] = ans;
+    for (let i = 0; i &lt; buttons.length; i++) {
 
-    console.log(answers);</pre>
+        buttons[i].addEventListener("click", hideAnswer);
+    }
+
+    function hideAnswer(e) {
+
+        e.target.style.display = "none";
+    }
+    </pre>
 
     <div class="answers">
 
-        <button class="answer q1-answer">HTML, CSS, JavaScript</button>
-        <button class="answer q1-answer">JavaScript, CSS, HTML</button>
-        <button class="answer q1-answer">JavaScript, CSS, JavaScript</button>
-        <button class="answer q1-answer">CSS, HTML, JavaScript</button>
+        <button class="answer q3-answer">All four buttons disappear</button>
+        <button class="answer q3-answer">Only the first button disappears</button>
+        <button class="answer q3-answer">Only the third button disappears</button>
+        <button class="answer q3-answer">Nothing happens</button>
 
     </div>
 
-    <p id="q1-message" class="message"></p>
+    <p id="q3-message" class="message"></p>
 
     <!-- Explanation appears after the correct answer is clicked -->
-    <div id="q1-explain" class="explanation">
-        <p>The variable ans stores the first value of the array. The first and the last values are then swapped, while "CSS" remains in the same position.</p>
+    <div id="q3-explain" class="explanation">
 
-        <button id="q1-next" class="button primary">Next question</button>
+        <p>The loop adds a click event to every button. However, e.target refers only to the button that was clicked, so only that button would disappear.</p>
+
+        <button id="q3-next" class="button primary">See my results</button>
+
     </div>
  </div>
 
 
 <!-- Screen 5: End Screen -->   
  <div id="scene-5" class="scene">
+
+    <img id="img-5" class="cute_charachter"
+    src="images/img-happy.png" alt="Happy character">
+
+    <h1>You actually made it 🥳!</h1>
+
+    <div class="results">
+
+        <p>Correct answers on the first try</p>
+        <h2><span id="score">0</span> / 3</h2>
+
+        <p>Wrong guesses: <span id="wrong-count">0</span></p>
+
+    </div>
+
+    <p id="verdict"></p>
+
+    <h2 id="enjoy-question">Did you enjoy the quiz 🧐?</h2>
+
+    <div id="enjoy-buttons" class="button-row">
+        <button id="no-button" class="button secondary">No</button>
+        <button id="yes-button" class="button primary">Yes!</button>
+
+    </div>
+
+    
+    <button id="restart-button">Play again</button>
 
  </div>
 

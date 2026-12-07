@@ -142,7 +142,7 @@ let answerd = false;
 
 
 // Question 2 - Runaway Answers
-    let q3Buttons = document.getElementsByClassName("q2-answer");
+    let q2Buttons = document.getElementsByClassName("q3-answer");
     
     // Keeps track of how many times the user clicks
     let clicks = 0;
@@ -194,52 +194,29 @@ let answerd = false;
         });
     
 // Question 3 - Disappearing Answers
-    let q2Buttons = document.getElementsByClassName("q2-answer");
+    let q3Buttons = document.getElementsByClassName("q2-answer");
 
 
-    // Check the condition before allowing an answer
-    function checkQ2(e) {
+    // Check the selected answer
+    function checkQ3(e) {
 
-        if (answerd === false) { 
-            clicks += 1;
+        if (answerd === false) {
 
-            if (clicks <= 3) {
-
-                moveButton(e.target);
-
-                document.getElementById("q2-counter").innerHTML =
-                    "Number of escapes: " + clicks;
-
-                document.getElementById("q2-message").innerHTML =
-                    "Not yet! The condition is still true.";}
-
-            else {
-                // Return the buttons to their original positions
-                for (let i = 0; i < q2Buttons.length; i++) {
-
-                q2Buttons[i].style.position = "static";}
-
-            document.getElementById("q2-message").innerHTML =
-                "Fine 😒! The condition is false now.";
-
-            if (e.target.innerHTML === "Fourth click") {
-                correctAnswer(2, e.target);
-
+            if (e.target.innerHTML === "Only the third button disappears") {
+                correctAnswer(3, e.target);
             } else {
-                wrongAnswer(2, "Nope 🙂‍↔️! Check the condition again.");
-            }
+                wrongAnswer(3, "Oops! That answer is gone now. 😁");
+
+                // Hide only the selected button
+                e.target.style.display = "none";
             }
         }}
 
-    // Add click events to all the answer buttons
-        for (let i = 0; i < q2Buttons.length; i++) {
-            q2Buttons[i].addEventListener("click", checkQ2);
-        }
+    // Add click events to all the answers
+    for (let i = 0; i < q3Buttons.length; i++) {
 
-    // Open the next question
-        document.getElementById("q2-next").addEventListener("click", function () {showScene(4);
-        });
-    
+        q3Buttons[i].addEventListener("click", checkQ3);
+    }
         
 
 // Answer Checking and Score Tracking
@@ -276,11 +253,81 @@ let answerd = false;
 
 
 // Results Screen
+// Display the final score
+document.getElementById("q3-next").addEventListener("click", function () {
 
+    showScene(5);
 
+    document.getElementById("score").innerHTML = score;
+
+    document.getElementById("wrong-count").innerHTML = wrongGuesses;
+
+    let verdict = document.getElementById("verdict");
+
+    if (score === 3) {
+
+        verdict.innerHTML = "Perfect score! How disappointing.";
+
+    } else if (score === 2) {
+
+        verdict.innerHTML = "Not bad! You survived the quiz.";
+
+    } else {
+
+        verdict.innerHTML = "Looks like the quiz won this round.";
+    }
+});
+
+// Final interaction
+let yesButton = document.getElementById("yes-button");
+let noButton = document.getElementById("no-button");
+
+let noClicks = 0;
+
+noButton.addEventListener("click", function () {
+
+    noClicks += 1;
+
+    changeImg("please");
+
+    if (noClicks <= 3) {
+
+        yesButton.style.fontSize = (18 + noClicks * 5) + "px";
+
+        noButton.innerHTML = "Are you sure?";
+    }
+
+    if (noClicks >= 3) {
+
+        moveButton(noButton);
+    }
+});
+
+noButton.addEventListener("mouseover", function () {
+
+    if (noClicks >= 3) {
+
+        moveButton(noButton);
+    }
+});
+
+yesButton.addEventListener("click", function () {
+
+    changeImg("happy");
+
+    document.getElementById("enjoy-question").innerHTML =
+        "I knew you would say yes!";
+
+    document.getElementById("enjoy-buttons").style.display = "none";
+});
 
 // Restart Quiz
+    // Restart the quiz by opening the same page again
+    document.getElementById("restart-button").addEventListener("click", function () {
 
+        window.open("index.html", "_self");
+
+    });
 
 
 // Sound Controls

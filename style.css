@@ -202,12 +202,44 @@ h2 {
 }
 
 
-/* Question 3 - Disappearing Answers */
-
-
-
 /* End Screen */
+#scene-5 {
+    text-align: center;
+}
 
+.results {
+    background-color: white;
+    border: 2px solid #BFE3F2;
+
+    border-radius: 15px;
+    max-width: 350px;
+    margin: 20px auto;
+    padding: 15px;
+
+
+    
+}
+
+.results h2 {
+    font-size: 45px;
+    color: #247F91;
+    margin: 5px;
+}
+
+#verdict {
+    font-weight: bold;
+}
+
+#restart-button {
+    background-color: transparent;
+    border: none;
+    color: #247F91;
+
+    text-decoration: underline;
+    font-size: 16px;
+
+    margin-top: 30px;
+}
 
 /* Animations and Transitions */
 
