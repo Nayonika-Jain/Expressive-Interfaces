@@ -156,20 +156,19 @@ let answerd = false;
             // Make the selected button move for the first three clicks
             if (clicks <= 3) {
 
-                moveButton(e.target);
+                // Move the selected button to the right
+                e.target.style.marginLeft = (clicks * 15) + "%";
 
                 // Update the total number of times the buttons have escaped
-                document.getElementById("q2-counter").innerHTML =
-                    "Number of escapes: " + clicks;
+                document.getElementById("q2-counter").innerHTML = "Number of escapes: " + clicks;
 
-                document.getElementById("q2-message").innerHTML =
-                    "Not yet! The condition is still true.";}
+                document.getElementById("q2-message").innerHTML = "Not yet! The condition is still true.";}
 
             else {
                 // bring all the buttons back
                 for (let i = 0; i < q2Buttons.length; i++) {
 
-                q2Buttons[i].style.position = "static";}
+                q2Buttons[i].style.marginLeft = "0";}
 
             document.getElementById("q2-message").innerHTML =
                 "Fine 😒! The condition is false now.";
