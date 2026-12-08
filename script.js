@@ -75,7 +75,7 @@ let answerd = false;
         document.getElementById("start-message").innerHTML = "Well... that wasn't really a choice. 😏";
 
         changeImg("smirk");
-        playSound("whoosh");
+        playSound("click");
     });
 
     // Move a button to a random position
@@ -120,6 +120,7 @@ let answerd = false;
             escapeStart();
         } else {
             showScene(2);
+            playSound("click");
         }
 
     });
@@ -150,9 +151,6 @@ let answerd = false;
                 e.target.style.animation = ""; }, {once: true});
 
         }
-
-        playSound("whoosh");
-
     }
     
 
@@ -184,6 +182,7 @@ let answerd = false;
         document.getElementById("q1-next").addEventListener("click", function () {
 
             showScene(3);
+            playSound("click");
         });
 
 
@@ -228,6 +227,7 @@ let answerd = false;
                 document.getElementById("move-character-button").disabled = true;
 
                 character.src = "images/img-please.png";
+                playSound("glitch");
             }
         }
 
@@ -256,8 +256,10 @@ let answerd = false;
 
 
     // Open the next question
-        document.getElementById("q2-next").addEventListener("click", function () {showScene(4);});
-    
+        document.getElementById("q2-next").addEventListener("click", function () {
+            showScene(4);
+            playSound("click"); });
+
 // Question 3 - Disappearing Answers
     let demoButtons = document.getElementsByClassName("demo-button");
 
@@ -289,6 +291,7 @@ let answerd = false;
 
         document.getElementById("experiment-message").innerHTML = "Fine, you can have them back. 🙄";
         changeImg("happy");
+        playSound("yayy");
 
     });
 
@@ -385,14 +388,20 @@ document.getElementById("q3-next").addEventListener("click", function () {
     if (score === 3) {
 
         verdict.innerHTML = "Perfect score! How disappointing.";
+        playSound("win");
+
+
 
     } else if (score === 2) {
 
         verdict.innerHTML = "Not bad! You survived the quiz.";
+        playSound("yayy");
 
     } else {
 
         verdict.innerHTML = "Looks like the quiz won this round.";
+        playSound("loss");
+
     }
 });
 
@@ -418,6 +427,7 @@ document.getElementById("q3-next").addEventListener("click", function () {
         document.getElementById("end-message").innerHTML = "Interesting opinion. Unfortunately, rejected.";
 
         changeImg("smirk");
+        playSound("glitch");
 
     });
 
@@ -453,7 +463,8 @@ document.getElementById("q3-next").addEventListener("click", function () {
 
         } else {
             showScene(6);
-            playSound("win");
+
+            playSound("yayy");
         }
     });
 
@@ -462,7 +473,9 @@ document.getElementById("q3-next").addEventListener("click", function () {
     // Restart the quiz by opening the same page again
     document.getElementById("restart-button").addEventListener("click", function () {
 
-        window.open("index.html", "_self");
+        playSound("click");
+
+        setTimeout(function() { window.open("index.html", "_self"); }, 250);
 
     });
 
@@ -470,12 +483,14 @@ document.getElementById("q3-next").addEventListener("click", function () {
 // Sound
 
 // Play a different sound depending on the user's interactio
+    function playSound(name) {
 
-function playSound(name) {
+        let sound = document.getElementById(name + "-sound");
 
-    let sound = document.getElementById(name + "-sound");
+        if (sound) {
+            sound.currentTime = 0;
+            sound.volume = 0.5;
+            sound.play();
+        }
 
-    sound.currentTime = 0;
-    sound.play();
-
-}
+    }
