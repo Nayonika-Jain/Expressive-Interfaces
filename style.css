@@ -177,11 +177,11 @@ h2 {
 .answers {
     display: flex;
     flex-direction: column;
-
     gap: 12px;
     margin-top: 20px;
 }
 
+/* Styling for each individual answer button */
 .answer {
     background-color: white;
     color: #1D3557;
@@ -196,10 +196,35 @@ h2 {
     transition: background-color 0.3s, opacity 0.4s;
 }
 
-.answer:hover {
+.answer:hover:not(.q1-answer) {
+    /* https://www.w3schools.com/cssref/sel_not.php/ */
     background-color: #D6F3F0;
     border-color: #2EC4B6;
 }
+
+/* Prof suggested to have different colours for all options to help the user notice that the answers change their positions */
+/* https://www.w3schools.com/jsref/met_win_settimeout.asp */
+.pastel-blue {
+    background-color: #DCEBFA;
+}
+
+.pastel-purple {
+    background-color: #E9DFF7;
+}
+
+.pastel-peach {
+    background-color: #FBE3D5;
+}
+
+.pastel-yellow {
+    background-color: #FFF2C9;
+}
+
+.q1-answer:hover {
+    border-color: #247F91;
+    opacity: 0.85;
+}
+
 
 .correct, .correct:hover  {
     background-color: #8FDCD5;
@@ -327,14 +352,45 @@ h2 {
 }
 
 #restart-button {
-    background-color: transparent;
-    border: none;
+    margin-top: 25px;
+    padding: 12px 30px;
+}
+
+
+/* Final Fun Screen interaction */
+
+#enjoy-buttons {
+    position: relative;
+    min-height: 80px;
+}
+
+#end-message {
     color: #247F91;
+    font-weight: bold;
+}
 
-    text-decoration: underline;
-    font-size: 16px;
+#yes-button {
+    transition: left 0.3s, top 0.3s;
+}
 
-    margin-top: 30px;
+/* Celebration screen */
+
+#scene-6 {
+    text-align: center;
+    padding-top: 30px;
+}
+
+#celebration-gif {
+    width: 320px;
+    border-radius: 15px;
+    margin: 10px auto;
+}
+
+.celebration-message {
+    font-size: 20px;
+    font-weight: bold;
+    color: #247F91;
+    margin-bottom: 5px;
 }
 
 /* Animations and Transitions */
@@ -390,6 +446,38 @@ h2 {
     50% {
         transform: translateY(-25px);}
 }
+
+/* For question 1: a movement that the answer shuffling more noticeable instead of only changing the text inside the buttons */
+
+@keyframes shuffle {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-15px);
+    }
+
+    75% {
+        transform: translateX(15px);
+    }
+}
+
+/* Feedback overlay */
+
+/* The overlay covers the entire screen without hiding any content and not making reading difficult. */
+#feedback-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
 
 /* Responsive Design */
 /* Adjust text and image sizes for smaller screens */

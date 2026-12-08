@@ -35,6 +35,10 @@ The website consists of 5 scenes:
 
 Images were generated using generative AI.
 
+The dancing hamster GIF is used as a playful reward at the end of the quiz.
+Source: https://tenor.com/en-CA/view/ur-mine-you're-mine-dance-ai-cat-pokko-gif-10135237485656331111
+
+
 ## Colour Palette
 
 1. Light Blue - #E6F4FB

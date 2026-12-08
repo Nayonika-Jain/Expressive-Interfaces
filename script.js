@@ -127,23 +127,30 @@ let answerd = false;
 // Question 1 - Shuffling Answers
     let q1Buttons = document.getElementsByClassName("q1-answer");
 
-    // Shuffle the answer options
+    // Swap both the answer text and its colour.
+
     function shuffleAnswers() {
+        for (let i = 0; i < q1Buttons.length - 1; i++) {
+
+            let ans = q1Buttons[i].innerHTML;
+            let colour = q1Buttons[i].className;
+
+            q1Buttons[i].innerHTML = q1Buttons[i + 1].innerHTML;
+            q1Buttons[i].className = q1Buttons[i + 1].className;
+
+            q1Buttons[i + 1].innerHTML = ans;
+            q1Buttons[i + 1].className = colour;
+        }
 
         for (let i = 0; i < q1Buttons.length; i++) {
-
-            let random = parseInt(Math.random() * q1Buttons.length);
-            
-            let ans = q1Buttons[i].innerHTML;
-
-            q1Buttons[i].innerHTML = q1Buttons[random].innerHTML;
-
-            q1Buttons[random].innerHTML = ans;
+            q1Buttons[i].style.animation = "shuffle 0.4s";
         }
-        playSound("whoosh");
-    }
 
-        
+        playSound("whoosh");
+
+    }
+    
+
 
     // Check the selected answer
         function checkQ1(e) {
@@ -156,7 +163,7 @@ let answerd = false;
 
                 } else {
 
-                    wrongAnswer(1, "Nope! Now, let's mix things up.");
+                    wrongAnswer(1, "Oops! I swapped the answers. See what I did there? 😏");
 
                     shuffleAnswers();
                 }
@@ -310,6 +317,23 @@ let answerd = false;
     }
         
 
+// Display a temporary colour over the entire screen to give visual cue after an answer is clicked
+    function showFeedback(colour) {
+
+        let overlay = document.getElementById("feedback-overlay");
+
+        overlay.style.backgroundColor = colour;
+        overlay.style.opacity = "0.25";
+
+        // Hide the overlay after half a second
+        // https://www.w3schools.com/jsref/met_win_settimeout.asp
+        setTimeout(function() { 
+            overlay.style.opacity = "0"; }, 500);
+
+    }
+
+
+
 // Answer Checking and Score Tracking
     // When the user selects a correct answer
         function correctAnswer(number, button) {
@@ -327,6 +351,7 @@ let answerd = false;
 
             document.getElementById("q" + number + "-explain").style.display = "block";
 
+            showFeedback("#22C55E");
             changeImg("shock");
             playSound("correct");
         }
@@ -339,6 +364,7 @@ let answerd = false;
 
             document.getElementById("q" + number + "-message").innerHTML = message;
 
+            showFeedback("#E53935");
             changeImg("smirk");
 
             if (number === 3) {
@@ -379,48 +405,67 @@ document.getElementById("q3-next").addEventListener("click", function () {
 });
 
 // Final interaction
-let yesButton = document.getElementById("yes-button");
-let noButton = document.getElementById("no-button");
+    let yesButton = document.getElementById("yes-button");
+    let noButton = document.getElementById("no-button");
 
-let noClicks = 0;
+    let endEscapes = 0;
 
-noButton.addEventListener("click", function () {
+    let endMessages = [
+        "Wait, that was too easy. 😏",
+        "You really thought I was done?",
+        "Fine. I'll stop now. 🙄"
+    ];
 
-    noClicks += 1;
+    // The negative response is crossed out and disabled
 
-    changeImg("please");
+    noButton.addEventListener("click", function() {
 
-    if (noClicks <= 3) {
+        noButton.className += " crossed-out";
+        noButton.disabled = true;
 
-        yesButton.style.fontSize = (18 + noClicks * 5) + "px";
+        document.getElementById("end-message").innerHTML = "Interesting opinion. Unfortunately, rejected.";
 
-        noButton.innerHTML = "Are you sure?";
+        changeImg("smirk");
+
+    });
+
+    // The positive button escapes three times, like the interaction on the introduction screen.
+    function escapeEnd() {
+
+        if (endEscapes < 3) {
+
+            endEscapes += 1;
+            moveButton(yesButton);
+            document.getElementById("end-message").innerHTML = endMessages[endEscapes - 1];
+
+            changeImg("smirk");
+
+            if (endEscapes === 3) {
+                yesButton.innerHTML = "Okay, you win!";
+                changeImg("happy");
+
+            }
+        }
     }
 
-    if (noClicks >= 3) {
+    yesButton.addEventListener("mouseover", function() {
+        escapeEnd();
 
-        moveButton(noButton);
-    }
-});
+    });
 
-noButton.addEventListener("mouseover", function () {
+    // Clicking also triggers the same interaction for mobile users
+    yesButton.addEventListener("click", function() {
 
-    if (noClicks >= 3) {
+        if (endEscapes < 3) {
+            escapeEnd();
 
-        moveButton(noButton);
-    }
-});
+        } else {
+            showScene(6);
+            playSound("win");
+        }
+    });
 
-yesButton.addEventListener("click", function () {
-
-    changeImg("happy");
-
-    document.getElementById("enjoy-question").innerHTML =
-        "I knew you would say yes!";
-
-    document.getElementById("enjoy-buttons").style.display = "none";
-});
-
+    
 // Restart Quiz
     // Restart the quiz by opening the same page again
     document.getElementById("restart-button").addEventListener("click", function () {
