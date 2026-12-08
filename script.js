@@ -36,6 +36,20 @@ let answerd = false;
         let img = document.getElementById("img-" + currentScene);
 
         img.src = "images/img-" + expression + ".png";
+
+        // https://www.w3schools.com/jsref/prop_style_animation.asp
+        if (expression === "smirk") {
+            img.style.animation = "shake 0.4s 2";
+        } 
+
+        else if (expression === "shock" || expression === "happy") {
+            img.style.animation = "jump 0.5s 2";
+        } 
+        
+        else {
+            img.style.animation = "floating 2s infinite alternate";
+        }
+
     }
 // Start Screen 
     let startButton = document.getElementById("start-button");
@@ -61,7 +75,7 @@ let answerd = false;
         document.getElementById("start-message").innerHTML = "Well... that wasn't really a choice. 😏";
 
         changeImg("smirk");
-
+        playSound("whoosh");
     });
 
     // Move a button to a random position
@@ -72,7 +86,9 @@ let answerd = false;
 
         button.style.position = "fixed";
         button.style.left = x + "%";
-        button.style.top = y + "%";}
+        button.style.top = y + "%";
+        playSound("whoosh");
+    }
 
     // Start button escapes three times
     function escapeStart() {
@@ -123,7 +139,11 @@ let answerd = false;
             q1Buttons[i].innerHTML = q1Buttons[random].innerHTML;
 
             q1Buttons[random].innerHTML = ans;
-        }}
+        }
+        playSound("whoosh");
+    }
+
+        
 
     // Check the selected answer
         function checkQ1(e) {
@@ -308,6 +328,7 @@ let answerd = false;
             document.getElementById("q" + number + "-explain").style.display = "block";
 
             changeImg("shock");
+            playSound("correct");
         }
 
     // When the user selects a wrong answer
@@ -319,6 +340,14 @@ let answerd = false;
             document.getElementById("q" + number + "-message").innerHTML = message;
 
             changeImg("smirk");
+
+            if (number === 3) {
+                playSound("glitch");
+            } 
+
+            else {
+                playSound("wrong");
+            }
         }
 
 
@@ -401,5 +430,15 @@ yesButton.addEventListener("click", function () {
     });
 
 
-// Sound Controls
+// Sound
 
+// Play a different sound depending on the user's interactio
+
+function playSound(name) {
+
+    let sound = document.getElementById(name + "-sound");
+
+    sound.currentTime = 0;
+    sound.play();
+
+}

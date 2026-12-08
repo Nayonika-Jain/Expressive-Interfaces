@@ -106,9 +106,6 @@ h2 {
     padding-top: 30px;
 }
 
-#start-button {
-    display: none;
-}
 
 #start-message {
     color: #247F91;
@@ -130,15 +127,6 @@ h2 {
     cursor: default;
 }
 
-#start-buttons {
-    position: relative;
-    min-height: 60px;
-}
-
-#not-ready-button {
-    margin-right: 0;
-}
-
 #start-button {
     display: none;
     position: absolute;
@@ -147,9 +135,10 @@ h2 {
     transition: left 0.3s, top 0.3s;
 }
 
-#start-button {
-    transition: left 0.3s, top 0.3s;
+#not-ready-button {
+    margin-right: 0;
 }
+
 
 /* Question 1 - Shuffling Answers */
 /* Shared question layout */
@@ -352,6 +341,54 @@ h2 {
 
 .button {
     transition: font-size 0.3s, background-color 0.3s;
+}
+
+/* Character animations */
+/* https://www.w3schools.com/css/css3_animations.asp */
+/* I hve used floating animations for both character classes which run infinitly */
+
+.cute_charachter,
+.question-character {
+    animation: floating 2s infinite alternate;
+}
+
+/* Prof suggested to add animations so that the images look alive and use the whole available screen
+   even when user is not interacting with the quiz.*/
+@keyframes floating {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        /*negative value moves the image upwards. */
+        transform: translateY(-10px);
+    }
+}
+
+/* The character moves from left to right. */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+/* Characters jumps when the user gets a right answer.
+   I used 25px instead of 10px to make this movement more noticeable than the regular floating animation. */
+
+@keyframes jump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-25px);}
 }
 
 /* Responsive Design */
