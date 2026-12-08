@@ -23,7 +23,7 @@ https://mitraboga.github.io/WillYouBeMyValentines/
 
 This interaction has only been used as conceptual inspiration for this quiz.
 
-## Planned Website Structure
+## Website Structure
 
 The website consists of 6 scenes:
 1. Start Screen – Escaping start button
