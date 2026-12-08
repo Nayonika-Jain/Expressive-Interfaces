@@ -27,8 +27,8 @@ The website consists of 5 scenes:
 
 1. Start Screen
 2. Question 1 – Shuffling answers
-3. Question 2 – Runaway answers
-4. Question 3 – Disappearing answers
+3. Question 2 - Conditionals and Character Movement
+4. Question 3 - Event Target Experiment
 5. End Screen with Result
 
 ## Artwork

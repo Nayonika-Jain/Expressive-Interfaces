@@ -106,6 +106,10 @@ h2 {
     padding-top: 30px;
 }
 
+#start-buttons {
+    position: relative;
+    min-height: 60px;
+}
 
 #start-message {
     color: #247F91;
@@ -294,7 +298,7 @@ h2 {
     font-size: 15px;
 }
 
-/* Escape counter */
+/* Character movement counter counter */
 #q2-counter {
     color: #247F91;
     font-weight: bold;}
@@ -307,6 +311,7 @@ h2 {
     border-radius: 10px;
 }
 
+
 /* Progress should increase with every escape so that user can see a change in colour */
 #escape-progress {
     background-color: #247F91;
@@ -316,88 +321,130 @@ h2 {
     transition: width 0.3s;
 }
 
-/* Answers move smoothly */
 .q2-answer {
-    width: 65%;
-    transition: margin-left 0.4s, background-color 0.3s;
+    width: 100%;
+}
+
+
+/* Interactive charachter for demonstration in Question 2 */
+    #movement-area {
+        background-color: #D5EBF5;
+        border-radius: 12px;
+        padding: 15px;
+        overflow: hidden;
+    }
+
+    #moving-character {
+        width: 25%;
+        max-width: 110px;
+        transition: margin-left 0.5s;
+    }
+
+    #move-character-button {
+        margin-top: 20px;
+    }
+
+
+/* Answers are hidden until the user completes the movement asked for */
+    #q2-options {
+        display: none;
+        margin-top: 25px;
+    }
+
+
+/* Screen 4; Question 3 - target experiment */
+.demo-button {
+    font-size: 16px;
+    padding: 10px 18px;
+}
+
+#reset-experiment {
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+}
+
+#experiment-message {
+    text-align: center;
 }
 
 
 /* End Screen */
-#scene-5 {
-    text-align: center;
-}
+    #scene-5 {
+        text-align: center;
+    }
 
-.results {
-    background-color: white;
-    border: 2px solid #BFE3F2;
+    .results {
+        background-color: white;
+        border: 2px solid #BFE3F2;
 
-    border-radius: 15px;
-    max-width: 350px;
-    margin: 20px auto;
-    padding: 15px;
-
-
-
-}
-
-.results h2 {
-    font-size: 45px;
-    color: #247F91;
-    margin: 5px;
-}
-
-#verdict {
-    font-weight: bold;
-}
-
-#restart-button {
-    margin-top: 25px;
-    padding: 12px 30px;
-}
+        border-radius: 15px;
+        max-width: 350px;
+        margin: 20px auto;
+        padding: 15px;
 
 
-/* Final Fun Screen interaction */
 
-#enjoy-buttons {
-    position: relative;
-    min-height: 80px;
-}
+    }
 
-#end-message {
-    color: #247F91;
-    font-weight: bold;
-}
+    .results h2 {
+        font-size: 45px;
+        color: #247F91;
+        margin: 5px;
+    }
 
-#yes-button {
-    transition: left 0.3s, top 0.3s;
-}
+    #verdict {
+        font-weight: bold;
+    }
 
-/* Celebration screen */
+    #restart-button {
+        margin-top: 25px;
+        padding: 12px 30px;
+    }
 
-#scene-6 {
-    text-align: center;
-    padding-top: 30px;
-}
 
-#celebration-gif {
-    width: 320px;
-    border-radius: 15px;
-    margin: 10px auto;
-}
+    /* Final Fun Screen interaction */
 
-.celebration-message {
-    font-size: 20px;
-    font-weight: bold;
-    color: #247F91;
-    margin-bottom: 5px;
-}
+    #enjoy-buttons {
+        position: relative;
+        min-height: 80px;
+    }
+
+    #end-message {
+        color: #247F91;
+        font-weight: bold;
+    }
+
+    #yes-button {
+        transition: left 0.3s, top 0.3s;
+    }
+
+    /* Celebration screen */
+
+    #scene-6 {
+        text-align: center;
+        padding-top: 30px;
+    }
+
+    #celebration-gif {
+        width: 320px;
+        border-radius: 15px;
+        margin: 10px auto;
+    }
+
+    .celebration-message {
+        font-size: 20px;
+        font-weight: bold;
+        color: #247F91;
+        margin-bottom: 5px;
+    }
+
 
 /* Animations and Transitions */
 
-.button {
-    transition: font-size 0.3s, background-color 0.3s;
-}
+    .button {
+        transition: font-size 0.3s, background-color 0.3s;
+    }
 
 /* Character animations */
 /* https://www.w3schools.com/css/css3_animations.asp */

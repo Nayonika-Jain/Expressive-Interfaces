@@ -103,75 +103,88 @@ This file contains the main HTML structure of the interactive quiz, including th
  </div>
 
 <!-- Screen 3: Question 2 -->
-<div id="scene-3" class="scene">
-    <div class="question-header">
+    <div id="scene-3" class="scene">
+        <div class="question-header">
 
-        <img id="img-3" class="question-character"
-        src="images/img-thought.png" alt="Thinking character">
+            <img id="img-3" class="question-character"
+            src="images/img-thought.png" alt="Thinking character">
 
-        <div>
-            <p class="question-number">Question 2 of 3 | Conditionals</p>
-            <h2>How many times will the button escape?</h2>
+            <div>
+                <p class="question-number">Question 2 of 3 | Conditionals</p>
+                <h2>Why does the character refuse to move?</h2>
+            </div>
+
         </div>
 
-    </div>
+        <p class="score-reminder">
+            Remember! Only correct answers on your first attempt earn points.
+        </p>
 
-    <p class="question-description">
-        The function below checks a condition before allowing a button to move. Every time the button escapes, the value of escapes increases by one. 
-        Assume the function is called repeatedly.
-    </p>
+        <p class="question-description">
+            The function below checks a <strong>CONDITION</strong> before allowing the character to move.
+        </p>
 
-    <pre class="question">let escapes = 0;
+        <pre class="question">let moves = 0;
 
-    function escapeButton(button) {
+            function moveCharacter() {
+                if (moves &lt; 3) {
+                    moves += 1;
+                    character.style.marginLeft =
+                        (moves * 20) + "%";
+                }
+            }
 
-        if (escapes &lt; 3) {
-            moveButton(button);
-            escapes += 1;
-        }
-    }</pre>
+        </pre>
 
-    <!-- Instructions for the user -->
-    <div class="instruction">
-        <strong>Your challenge:</strong>
+    <!-- Interactive demonstration of the condition -->
 
-        <p>Selecting an answer. The buttons might not cooperate 😁! Observe their behaviour, connect it the code and use the code to figure out why 🧐.</p>
+        <div class="instruction">
+            <strong>Your challenge:</strong>
 
-    </div>
+            <p>Keep clicking the button and observe when the character stops moving.</p>
 
-    <!-- Hint appears when the user asks for help -->
-    <button id="q2-hint-button" class="hint-button">
-        💡 Need some hint?
-    </button>
+        </div>
 
-    <p id="q2-hint" class="hint">
-        Look at the starting value of escapes. Think about how its value would changes each time the function runs and what happens when the condition becomes false.
-    </p>
+        <div id="movement-area">
+            <img id="moving-character" src="images/img-smirk.png" alt="The uncooperative quiz character">
+        </div>
 
+        <p id="q2-counter">Number of moves: 0</p>
 
-    <p id="q2-counter">Number of escapes: 0</p>
+        <div class="escape-track">
+            <div id="escape-progress">
+            </div>
+        </div>
 
-    <div class="escape-track">
-        <div id="escape-progress"></div>
-    </div>
+        <button id="move-character-button" class="button primary"> Make me move!</button>
 
-    <div class="answers">
-        <button class="answer q2-answer">Once</button>
-        <button class="answer q2-answer">Twice</button>
-        <button class="answer q2-answer">Three times</button>
-        <button class="answer q2-answer">Forever</button>
-    </div>
+        <p id="movement-message" class="message"></p>
+
+    <!-- Answers appear after the experiment -->
+
+        <div id="q2-options">
+
+            <h2>Why did the character stop moving?</h2>
+
+            <div class="answers">
+
+                <button class="answer q2-answer">The function was deleted</button>
+                <button class="answer q2-answer">The condition became false</button>
+                <button class="answer q2-answer">The variable reset to zero</button>
+                <button class="answer q2-answer">The button stopped working</button>
+
+            </div>
+
+        </div>
 
     <p id="q2-message" class="message"></p>
 
     <!-- Explanation appears after the correct answer is clicked -->
-    <div id="q2-explain" class="explanation">
-        <p>The condition is true when escapes = 0, 1 or 2. Each time the button moves, the value increases by one.
-        Once escapes reaches 3, the condition becomes false and the buttons stop moving.
-        </p>
+        <div id="q2-explain" class="explanation">
+            <p>The condition moves &lt; 3 is true when moves is 0, 1 or 2. Once moves reaches 3, the condition becomes false and the code inside the if statement no longer runs.</p>
 
-        <button id="q2-next" class="button primary">Next question</button>
-    </div>
+            <button id="q2-next" class="button primary">Next question</button>
+        </div>
  </div>
 
 
@@ -185,31 +198,57 @@ This file contains the main HTML structure of the interactive quiz, including th
 
         <div>
             <p class="question-number">Question 3 of 3</p>
-            <h2>If there are four buttons, what happens when
-            the third button is clicked?</h2>
+            <h2>Where did my buttons go?</h2>
         </div>
 
     </div>
 
-    <pre class="question">let buttons = document.getElementsByClassName("answer");
+    <p class="score-reminder">
+        Remember! Only correct answers on your first attempt earn points.
+    </p>
 
-    for (let i = 0; i &lt; buttons.length; i++) {
+    <pre class="question">let buttons = document.getElementsByClassName("demo-button");
 
-        buttons[i].addEventListener("click", hideAnswer);
-    }
+        for (let i = 0; i &lt; buttons.length; i++) {
+            buttons[i].addEventListener("click", hideButton);
+        }
 
-    function hideAnswer(e) {
+        function hideButton(e) {
+            e.target.style.display = "none";
+        }
 
-        e.target.style.display = "none";
-    }
     </pre>
+
+    <!-- Experiment with the event target -->
+        <div class="instruction">
+
+            <strong>Your experiment:</strong>
+
+            <p>Click any of these buttons and observe what happens to them.</p>
+
+            <div class="button-row">
+
+                <button class="button primary demo-button">Button A</button>
+                <button class="button primary demo-button">Button B</button>
+                <button class="button primary demo-button">Button C</button>
+                <button class="button primary demo-button">Button D</button>
+
+            </div>
+
+            <p id="experiment-message" class="message"></p>
+
+            <button id="reset-experiment" class="button secondary"> Bring them back </button>
+
+        </div>
+
+    <h2>What does e.target refer to?</h2>
 
     <div class="answers">
 
-        <button class="answer q3-answer">All four buttons disappear</button>
-        <button class="answer q3-answer">Only the first button disappears</button>
-        <button class="answer q3-answer">Only the third button disappears</button>
-        <button class="answer q3-answer">Nothing happens</button>
+        <button class="answer q3-answer">Every button on the page</button>
+        <button class="answer q3-answer">The element that triggered the event</button>
+        <button class="answer q3-answer">The first button in the array</button>
+        <button class="answer q3-answer">The entire HTML document</button>
 
     </div>
 
@@ -218,7 +257,7 @@ This file contains the main HTML structure of the interactive quiz, including th
     <!-- Explanation appears after the correct answer is clicked -->
     <div id="q3-explain" class="explanation">
 
-        <p>The loop adds a click event to every button. However, e.target refers only to the button that was clicked, so only that button would disappear.</p>
+        <p>The loop adds a click event to every demonstration button. However, e.target refers to the specific element that triggered the event. This is why only the button you clicked disappears.</p>
 
         <button id="q3-next" class="button primary">See my results</button>
 

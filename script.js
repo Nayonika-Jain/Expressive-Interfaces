@@ -144,6 +144,11 @@ let answerd = false;
 
         for (let i = 0; i < q1Buttons.length; i++) {
             q1Buttons[i].style.animation = "shuffle 0.4s";
+            // Remove the animation after it finishes so it can run again on the next incorrect answer
+            // https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+            q1Buttons[i].addEventListener("animationend", function(e) {
+                e.target.style.animation = ""; }, {once: true});
+
         }
 
         playSound("whoosh");
@@ -185,114 +190,107 @@ let answerd = false;
 // Question 2 - Runaway Answers
     let q2Buttons = document.getElementsByClassName("q2-answer");
     
-    // Keeps track of how many times the user clicks
-    let escapes = 0;
+    let moves = 0;
 
-    let escapeMessages = [
-    "Too slow! 😏",
-    "Almost caught me! 🤓",
-    "Fine! I'll cooperate now. 😒"
+    let character = document.getElementById("moving-character");
+
+    let movementMessages = [
+        "Fine, I'll move. 🙄",
+        "Getting tired already...",
+        "Go on, try one more time. 😏"
     ];
 
-    // Move the selected button while the condition is true
-    function escapeButton(button) {
+    // The character only moves while the condition is true.
+        function moveCharacter() {
 
-        if (escapes < 3) {
+            if (moves < 3) {
 
-            escapes += 1;
+                moves += 1;
 
-            // Move the button further with each escape increase
-            button.style.marginLeft = (escapes * 10) + "%";
+                character.style.marginLeft = (moves * 20) + "%";
 
-            // Display a different message after each click and escape increase
-            document.getElementById("q2-message").innerHTML = escapeMessages[escapes - 1];
+                document.getElementById("q2-counter").innerHTML = "Number of moves: " + moves;
 
-            // Update the escape counter
-            document.getElementById("q2-counter").innerHTML = "Number of escapes: " + escapes;
+                document.getElementById("escape-progress").style.width =(moves / 3 * 100) + "%";
 
-            // THe progress bar fills as the buttons escape
-            // https://www.w3schools.com/howto/howto_js_progressbar.asp
-            document.getElementById("escape-progress").style.width = (escapes / 3 * 100) + "%";
-            changeImg("smirk");
+                document.getElementById("movement-message").innerHTML = movementMessages[moves - 1];
+
+                playSound("whoosh");
+
+            } else {
+
+                // Once the condition becomes false, the character stops moving and the answers become visible
+
+                document.getElementById("movement-message").innerHTML = "Nope. I'm not moving anymore. 🙄";
+
+                document.getElementById("q2-options").style.display = "block";
+
+                document.getElementById("move-character-button").disabled = true;
+
+                character.src = "images/img-please.png";
+            }
         }
-    }
 
-    // Bring all the buttons back to their positions at the start www
-    function returnButtons() {
-        for (let i = 0; i < q2Buttons.length; i++) {
-            q2Buttons[i].style.marginLeft = "0";
-        }
-    }
+        document.getElementById("move-character-button").addEventListener("click", moveCharacter);
+
 
     // Check the selected answer
     function checkQ2(e) {
 
         if (answerd === false) {
 
-            // Allow mobile users to trigger the escape by clicking
-            if (escapes < 3) {
-                escapeButton(e.target);
+            if (e.target.innerHTML === "The condition became false") {
+                correctAnswer(2, e.target);
             } 
-            
+
             else {
-                returnButtons();
-
-                if (e.target.innerHTML === "Three times") {
-                    correctAnswer(2, e.target);
-                } 
-
-                else {
-                    wrongAnswer(2,"Nope! Look at the condition again. 🙃");
-                }
+                wrongAnswer(2,"Nope! Look at the condition again. 🙃");
+            }
             }
         }
-    }
 
-    // Add mouseover and click events to each answer
-    for (let i = 0; i < q2Buttons.length; i++) {
-
-        q2Buttons[i].addEventListener("mouseover", function (e) {
-
-            if (answerd === false) {
-                escapeButton(e.target);
-            }
-
-        });
-
-
-        q2Buttons[i].addEventListener("click", checkQ2);
-    }
-
-    // Hide the hint button at start and show the hint when the user needs help
-    let q2HintButton = document.getElementById("q2-hint-button");
-    let q2Hint = document.getElementById("q2-hint");
-
-    let hintVisible = false;
-
-    q2HintButton.addEventListener("click", function () {
-
-        if (hintVisible === false) {
-
-            q2Hint.style.display = "block";
-            q2HintButton.innerHTML = "💡 Hide hint";
-            hintVisible = true;
-
-        } else {
-
-            q2Hint.style.display = "none";
-            q2HintButton.innerHTML = "💡 Need some hint?";
-            hintVisible = false;
+    // Add click events to all the answers
+        for (let i = 0; i < q2Buttons.length; i++) {
+            q2Buttons[i].addEventListener("click", checkQ2);
         }
-    });
+
 
     // Open the next question
-    document.getElementById("q2-next").addEventListener("click", function () {
-
-        showScene(4);
-    });
+        document.getElementById("q2-next").addEventListener("click", function () {showScene(4);});
     
 // Question 3 - Disappearing Answers
+    let demoButtons = document.getElementsByClassName("demo-button");
+
     let q3Buttons = document.getElementsByClassName("q3-answer");
+
+    // Hide only the button that triggered the click event
+    function hideButton(e) {
+
+        e.target.style.display = "none";
+        document.getElementById("experiment-message").innerHTML = "Oops! Another one gone. 😏";
+        document.getElementById("reset-experiment").style.display = "inline-block";
+        changeImg("smirk");
+        playSound("glitch");
+    }
+
+    // Add click events to the demonstration buttons.
+
+    for (let i = 0; i < demoButtons.length; i++) {
+        demoButtons[i].addEventListener("click", hideButton);
+
+    }
+
+    // Allow the user to repeat the experiment.
+    document.getElementById("reset-experiment").addEventListener("click", function() {
+
+        for (let i = 0; i < demoButtons.length; i++) {
+            demoButtons[i].style.display = "inline-block";
+        }
+
+        document.getElementById("experiment-message").innerHTML = "Fine, you can have them back. 🙄";
+        changeImg("happy");
+
+    });
 
 
     // Check the selected answer
@@ -300,14 +298,14 @@ let answerd = false;
 
         if (answerd === false) {
 
-            if (e.target.innerHTML === "Only the third button disappears") {
-                correctAnswer(3, e.target);
-            } else {
-                wrongAnswer(3, "Oops! That answer is gone now. 😁");
+            if (e.target.innerHTML === "The element that triggered the event") {
+            correctAnswer(3, e.target);
+        } 
 
-                // Hide only the selected button
-                e.target.style.display = "none";
-            }
+         else {
+            
+            wrongAnswer(3, "Try the experiment again. Which button actually disappears?");
+        }
         }}
 
     // Add click events to all the answers
@@ -367,13 +365,7 @@ let answerd = false;
             showFeedback("#E53935");
             changeImg("smirk");
 
-            if (number === 3) {
-                playSound("glitch");
-            } 
-
-            else {
-                playSound("wrong");
-            }
+            playSound("wrong");
         }
 
 
@@ -465,7 +457,7 @@ document.getElementById("q3-next").addEventListener("click", function () {
         }
     });
 
-    
+
 // Restart Quiz
     // Restart the quiz by opening the same page again
     document.getElementById("restart-button").addEventListener("click", function () {
