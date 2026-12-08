@@ -31,13 +31,26 @@ The website consists of 5 scenes:
 4. Question 3 - Event Target Experiment
 5. End Screen with Result
 
-## Artwork
+## Technical References
+
+1. CSS Animations: https://www.w3schools.com/css/css3_animations.asp
+2. JavaScript Animation Property: https://www.w3schools.com/jsref/prop_style_animation.asp
+3. JavaScript Progress Bar: https://www.w3schools.com/howto/howto_js_progressbar.as
+4. JavaScript setTimeout(): https://www.w3schools.com/jsref/met_win_settimeout.asp
+5. CSS :not() Selector: https://www.w3schools.com/cssref/sel_not.php
+6. CSS Pointer Events: https://www.w3schools.com/cssref/css3_pr_pointer-events.php
+7. JavaScript Event Listeners: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+8. Mouseover Event: https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseover_event
+
+
+## Artwork and Media
 
 Images were generated using generative AI.
 
 The dancing hamster GIF is used as a playful reward at the end of the quiz.
 Source: https://tenor.com/en-CA/view/ur-mine-you're-mine-dance-ai-cat-pokko-gif-10135237485656331111
 
+Audios: https://mixkit.co/free-sound-effects/
 
 ## Colour Palette
 
