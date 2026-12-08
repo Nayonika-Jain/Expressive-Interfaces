@@ -41,58 +41,72 @@ let answerd = false;
     let startButton = document.getElementById("start-button");
     let notReadyButton = document.getElementById("not-ready-button");
 
-    let notReadyClicks = 0;
+    let startEscapes = 0;
 
     let startMessages = [
-        "Are you sure?",
-        "It's only three questions!",
-        "Please?",
-        "Come on!",
-        "Don't be scared!"];
+    "Oh, now you're ready? 😏",
+    "Not so easy, is it?",
+    "Fine, I'll let you in. 🙄"
+        ];
+
+    // Reveal the start button after the are your sure is clicked
+    notReadyButton.addEventListener("click", function() {
+
+        notReadyButton.className += " crossed-out";
+        notReadyButton.disabled = true;
+        notReadyButton.style.marginRight = "40%";
+
+        startButton.style.display = "inline-block";
+
+        document.getElementById("start-message").innerHTML = "Well... that wasn't really a choice. 😏";
+
+        changeImg("smirk");
+
+    });
 
     // Move a button to a random position
-        function moveButton(button) {
+    function moveButton(button) {
 
-            let x = Math.random() * 60;
-            let y = Math.random() * 70;
+        let x = Math.random() * 60;
+        let y = Math.random() * 70;
 
-            button.style.position = "fixed";
-            button.style.left = x + "%";
-            button.style.top = y + "%";
-                }
+        button.style.position = "fixed";
+        button.style.left = x + "%";
+        button.style.top = y + "%";}
 
-    // Make the start button bigger
-    notReadyButton.addEventListener("click", function () {
+    // Start button escapes three times
+    function escapeStart() {
+        if (startEscapes < 3) {
 
-        notReadyClicks += 1;
+            startEscapes += 1;
+            moveButton(startButton);
 
-        if (notReadyClicks <= startMessages.length) {
+            document.getElementById("start-message").innerHTML = startMessages[startEscapes - 1];
 
-            notReadyButton.innerHTML = startMessages[notReadyClicks - 1];
-            startButton.style.fontSize = (18 + notReadyClicks * 4) + "px";
-        }
+            changeImg("smirk");
 
-        changeImg("please");
+            if (startEscapes === 3) {
+                startButton.innerHTML = "Start the quiz";
+                changeImg("happy");
 
-        if (notReadyClicks >= 3) {
-            moveButton(notReadyButton);
+            }
         }
     }
-    );
 
-    // Make the button escape after three clicks
-    notReadyButton.addEventListener("mouseover", function () {
+    startButton.addEventListener("mouseover", function() {
+        escapeStart();
 
-            if (notReadyClicks >= 3) {
-                moveButton(notReadyButton);
-            }
     });
 
-    // Open the first question
-    startButton.addEventListener("click", function () {
-        showScene(2);
-    });
+    // Start the quiz after three escapes
+    startButton.addEventListener("click", function() {
+        if (startEscapes < 3) {
+            escapeStart();
+        } else {
+            showScene(2);
+        }
 
+    });
 
 // Question 1 - Shuffling Answers
     let q1Buttons = document.getElementsByClassName("q1-answer");

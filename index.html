@@ -24,15 +24,35 @@ This file contains the main HTML structure of the interactive quiz, including th
 
     <h1>The Uncooperative Quiz</h1>
 
-    <p class="description">Three questions about what we learned in CCT360.<br>
-    But only as long as the quiz decides to cooperate.😉 </p>
+    <p class="description">
+    Three questions about what we learned in CCT360.
+    <br>
+    But only if the quiz decides to cooperate. 😉
+    </p>
 
-    <div class="button-row">
-      <button id="not-ready-button" class="button secondary">I'm not ready</button>
-      <button id="start-button" class="button primary">Let's start!</button>
+    <p class="score-reminder">
+        Make your first guess count!
+        You only get a point for the correct answers on your FIRST ATTEMPT.
+    </p>
+
+    <p id="start-message">
+        Are you ready to start the quiz?
+    </p>
+
+    <div class="button-row" id="start-buttons">
+
+        <button id="not-ready-button" class="button secondary">
+            No, not really.
+        </button>
+
+        <button id="start-button" class="button primary">
+            Fine, let's go!
+        </button>
 
     </div>
- </div>
+
+    </div> </div>
+</div>
 
 <!-- Screen 2: Question 1 -->
  <div id="scene-2" class="scene">

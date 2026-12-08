@@ -106,6 +106,50 @@ h2 {
     padding-top: 30px;
 }
 
+#start-button {
+    display: none;
+}
+
+#start-message {
+    color: #247F91;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.score-reminder {
+    font-size: 14px;
+    color: #247F91;
+    background-color: #D5EBF5;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.crossed-out {
+    text-decoration: line-through;
+    opacity: 0.5;
+    cursor: default;
+}
+
+#start-buttons {
+    position: relative;
+    min-height: 60px;
+}
+
+#not-ready-button {
+    margin-right: 0;
+}
+
+#start-button {
+    display: none;
+    position: absolute;
+    left: 75%;
+    top: 0;
+    transition: left 0.3s, top 0.3s;
+}
+
+#start-button {
+    transition: left 0.3s, top 0.3s;
+}
 
 /* Question 1 - Shuffling Answers */
 /* Shared question layout */
